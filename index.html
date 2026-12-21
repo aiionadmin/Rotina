@@ -326,7 +326,7 @@ const DEFAULT_TASKS=[
  {id:'ingin',  name:'Inglês · input · 30 min',               note:'Vídeo, podcast ou leitura', group:'Dia', xp:10, days:WEEK, anchor:false, min:false, timer:30},
  {id:'almoco', name:'Almoço longe da tela',                  note:'', group:'Dia', xp:5,  days:WEEK, anchor:false, min:false},
  {id:'desc',   name:'Descanso fora da cama',                 note:'Sofá, cadeira, chão. Cama só à noite', group:'Dia', xp:5, days:WD, anchor:false, min:false},
- {id:'pos',    name:'Bloco Pós · 2h',                        note:'Seg/qua/sex Eng. Software · ter/qui Neuro', group:'Dia', xp:25, days:WD, anchor:false, min:false, goal:5, timer:120},
+ {id:'pos',    name:'Bloco Pós · 2h',                        note:'Eng. Software, Neurociência ou estudo de programação', group:'Dia', xp:25, days:WD, anchor:false, min:false, goal:5, timer:120},
  {id:'casa',   name:'Uma tarefa da casa',                    note:'Uma só', group:'Dia', xp:5, days:WEEK, anchor:false, min:false},
  {id:'sair',   name:'Sair de casa',                          note:'Caminhada, padaria, culto, mercado', group:'Dia', xp:15, days:WEEK, anchor:false, min:false, goal:2},
  {id:'util',   name:'20 min de algo útil',                   note:'Só no dia mínimo: candidatura, pós, qualquer coisa', group:'Dia', xp:10, days:WEEK, anchor:false, min:true, onlymin:true, timer:20},
@@ -408,7 +408,7 @@ const pick=(a,seed)=>a[seed%a.length];
 const say=(arr,seed)=>pick(arr,seed).replace('{n}',S.profile.name||'você');
 
 // ---------- Estado ----------
-const fresh=()=>({v:3,tasks:structuredClone(DEFAULT_TASKS),log:{},journal:{},settings:{wake:'07:30',wakew:'08:30',sleep:'23:00',theme:'auto',sound:true},profile:{name:'',onboarded:false},shields:{count:1,used:{},lastAward:''},badges:{},focus:0});
+const fresh=()=>({v:4,tasks:structuredClone(DEFAULT_TASKS),log:{},journal:{},settings:{wake:'07:30',wakew:'08:30',sleep:'23:00',theme:'auto',sound:true},profile:{name:'',onboarded:false},shields:{count:1,used:{},lastAward:''},badges:{},focus:0});
 let S=fresh();
 let db=null,userId=null,calCursor=null,editingId=null,saveTimer=null;
 const $=i=>document.getElementById(i);
@@ -668,7 +668,8 @@ function adopt(data){
   S.tasks.forEach(t=>{t.days=t.days||WEEK});
   if(!(S.v>=2)){for(const d of DEFAULT_TASKS){const t=S.tasks.find(t=>t.id===d.id);if(t){t.name=d.name;t.note=d.note}}}
   if(!(S.v>=3)){for(const d of DEFAULT_TASKS){const t=S.tasks.find(t=>t.id===d.id);if(t&&d.timer&&!t.timer)t.timer=d.timer}if(score(S)>0)S.profile.onboarded=true}
-  S.v=3;return true;
+  if(!(S.v>=4)){const t=S.tasks.find(t=>t.id==='pos');if(t&&/Seg\/qua\/sex/.test(t.note||''))t.note='Eng. Software, Neurociência ou estudo de programação'}
+  S.v=4;return true;
 }
 
 // ---------- Sincronização por código (Supabase, ver config.js) ----------
