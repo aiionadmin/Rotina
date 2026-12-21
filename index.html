@@ -4,33 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rotina Quest</title>
-<meta name="claude:search" content="Rotina Quest é um app gamificado de rotina diária no estilo Duolingo. A pessoa marca as tarefas do dia em listas de manhã, dia e noite, ganha XP, sobe de nível, mantém uma ofensiva de dias e acompanha metas semanais, calendário e conquistas. Dá para adicionar, editar e remover tarefas e hábitos. Também chamado de rastreador de hábitos, habit tracker, checklist diário gamificado.">
+<meta name="claude:search" content="Rotina Quest é um app gamificado de rotina diária no estilo Duolingo, com uma companheira original em estilo anime chamada Lumi que reage ao seu progresso. A pessoa marca as tarefas do dia em listas de manhã, dia e noite, ganha XP, sobe de nível, mantém uma ofensiva de dias e acompanha metas semanais, calendário e conquistas. Dá para adicionar, editar e remover tarefas e hábitos. Também chamado de rastreador de hábitos, habit tracker, checklist diário gamificado.">
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--ink:#1f2430;--mut:#6b7280;--line:#e6e8ef;--green:#58cc02;--green-d:#46a302;--blue:#1cb0f6;--gold:#ffc800;--red:#ff4b4b;--purple:#ce82ff;--orange:#ff9600;--r:18px}
-@media (prefers-color-scheme:dark){:root{--bg:#131722;--card:#1c2230;--ink:#eef0f6;--mut:#9aa3b5;--line:#2a3245}}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Nunito",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+:root{--bg:#fff4f8;--bg2:#efe6ff;--card:#fff;--ink:#2a1f3d;--mut:#7a6f8f;--line:#ecdff5;--green:#3ddc84;--green-d:#1fa864;--blue:#4f8cff;--gold:#ffc83d;--red:#ff5c8a;--purple:#9b5cff;--pink:#ff7ab6;--orange:#ff9a3d;--r:20px;--glow:0 0 0 3px rgba(155,92,255,.15)}
+@media (prefers-color-scheme:dark){:root{--bg:#120b22;--bg2:#1d1038;--card:#1e1535;--ink:#f3eefc;--mut:#a697c4;--line:#33264f;--glow:0 0 18px rgba(155,92,255,.35)}}
+*{box-sizing:border-box}html,body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,var(--bg2),transparent 60%),radial-gradient(900px 500px at 110% 10%,color-mix(in srgb,var(--pink) 18%,transparent),transparent 60%),var(--bg);color:var(--ink);font:16px/1.4 "Baloo 2","Nunito",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-tap-highlight-color:transparent;min-height:100vh}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 input,select,textarea{font:inherit;color:inherit}
-.card{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;font-weight:800;letter-spacing:.3px;box-shadow:0 4px 0 var(--green-d);background:var(--green);color:#fff;transition:transform .08s}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:0 6px 18px rgba(80,40,120,.08)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:16px;font-weight:800;letter-spacing:.3px;box-shadow:0 4px 0 var(--green-d);background:linear-gradient(180deg,#5ef0a0,var(--green));color:#0d3a24;transition:transform .08s}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--green-d)}
 .btn.ghost{background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--line);border:2px solid var(--line)}
-.btn.red{background:var(--red);box-shadow:0 4px 0 #c43030}
+.btn.red{background:linear-gradient(180deg,#ff7aa0,var(--red));color:#fff;box-shadow:0 4px 0 #b83a62}
+.btn.violet{background:linear-gradient(180deg,#b88cff,var(--purple));color:#fff;box-shadow:0 4px 0 #6a35c9}
 h1,h2,h3{margin:0;font-weight:900}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
 </head>
 <body>
 
 <style>
-#top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+#top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);padding:calc(10px + env(safe-area-inset-top)) 16px 8px;border-bottom:2px solid var(--line)}
 #top .row{display:flex;gap:10px;align-items:center;max-width:720px;margin:0 auto}
 .stat{display:flex;align-items:center;gap:6px;font-weight:900;font-size:17px}
 .stat .ic{font-size:22px}
 .stat.streak{color:var(--orange)}.stat.xp{color:var(--blue)}.stat.lvl{color:var(--purple)}
 #bar{flex:1;height:14px;background:var(--line);border-radius:99px;overflow:hidden;position:relative}
-#bar i{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width .4s}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:99px;transition:width .4s;box-shadow:0 0 10px color-mix(in srgb,var(--pink) 60%,transparent)}
+#bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 10%,rgba(255,255,255,.35) 10% calc(10% + 2px));pointer-events:none}
 #lvlname{text-align:center;font-size:13px;color:var(--mut);margin-top:4px;font-weight:800;max-width:720px;margin-left:auto;margin-right:auto}
 </style>
 <header id="top">
@@ -53,9 +55,18 @@ main{max-width:720px;margin:0 auto;padding:6px 16px calc(96px + env(safe-area-in
 .toggle input{appearance:none;width:44px;height:26px;border-radius:99px;background:var(--line);position:relative;transition:.2s;margin:0}
 .toggle input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .toggle input:checked{background:var(--orange)}.toggle input:checked::after{left:21px}
-.ring{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.ring svg{width:74px;height:74px;flex:none}
-.ring .t{font-weight:900;font-size:18px}.ring .s{color:var(--mut);font-size:13px;font-weight:800}
+.hero{display:grid;grid-template-columns:132px 1fr;gap:10px;align-items:center;margin-bottom:14px;padding:10px 14px 10px 6px;background:linear-gradient(135deg,color-mix(in srgb,var(--purple) 14%,var(--card)),color-mix(in srgb,var(--pink) 14%,var(--card)));overflow:hidden;position:relative}
+.hero .char{width:132px;height:150px;filter:drop-shadow(0 8px 10px rgba(80,40,120,.25));animation:float 3.2s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.hero .spark{position:absolute;font-size:14px;opacity:.7;animation:tw 2.4s infinite}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:.9;transform:scale(1.1)}}
+.bubble{position:relative;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 12px;font-weight:800;font-size:14px;line-height:1.3}
+.bubble::before{content:"";position:absolute;left:-10px;top:18px;border:8px solid transparent;border-right-color:var(--line);border-left:0}
+.bubble::after{content:"";position:absolute;left:-7px;top:19px;border:7px solid transparent;border-right-color:var(--card);border-left:0}
+.bubble .who{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--purple);display:block;margin-bottom:2px}
+.prog{display:flex;align-items:center;gap:10px;margin-top:8px}
+.prog svg{width:54px;height:54px;flex:none}
+.prog .s{color:var(--mut);font-size:12px;font-weight:800;line-height:1.35}
 .group{margin:16px 0 6px;display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--mut);font-weight:900}
 .group::after{content:"";flex:1;height:2px;background:var(--line)}
 .task{display:flex;align-items:center;gap:12px;padding:12px 12px;margin:8px 0;background:var(--card);border:2px solid var(--line);border-radius:16px;transition:.15s}
@@ -78,6 +89,16 @@ main{max-width:720px;margin:0 auto;padding:6px 16px calc(96px + env(safe-area-in
 .toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:900;opacity:0;transition:.25s;pointer-events:none;z-index:20;white-space:nowrap}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .pop{animation:pop .35s}
+.xpfly{position:fixed;z-index:25;font-weight:900;color:var(--blue);font-size:18px;pointer-events:none;animation:fly 1s ease-out forwards;text-shadow:0 2px 0 var(--card)}
+@keyframes fly{0%{opacity:0;transform:translateY(0) scale(.8)}20%{opacity:1;transform:translateY(-10px) scale(1.1)}100%{opacity:0;transform:translateY(-60px) scale(1)}}
+.conf{position:fixed;top:-10px;z-index:24;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.8}}
+#lvlup{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(20,8,40,.6);backdrop-filter:blur(4px)}
+#lvlup.on{display:flex}
+#lvlup .box{background:var(--card);border:3px solid var(--gold);border-radius:28px;padding:22px 24px;text-align:center;max-width:320px;width:90%;box-shadow:0 0 40px rgba(255,200,61,.5);animation:pop .5s}
+#lvlup .char{width:150px;height:170px;margin:0 auto}
+#lvlup h2{font-size:26px;color:var(--gold);text-shadow:0 2px 0 rgba(0,0,0,.15)}
+#lvlup p{margin:6px 0 14px;font-weight:800;color:var(--mut)}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
 </style>
 <main>
@@ -86,9 +107,16 @@ main{max-width:720px;margin:0 auto;padding:6px 16px calc(96px + env(safe-area-in
     <div><h2 id="daytitle">Hoje</h2><div class="sub" id="daysub"></div></div>
     <label class="toggle"><span>Dia mínimo</span><input type="checkbox" id="minimal"></label>
   </div>
-  <div class="card ring">
-    <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="33" fill="none" stroke="var(--line)" stroke-width="9"/><circle id="ringc" cx="40" cy="40" r="33" fill="none" stroke="var(--green)" stroke-width="9" stroke-linecap="round" stroke-dasharray="207" stroke-dashoffset="207" transform="rotate(-90 40 40)" style="transition:stroke-dashoffset .4s"/><text id="ringt" x="40" y="45" text-anchor="middle" font-size="17" font-weight="900" fill="var(--ink)">0%</text></svg>
-    <div><div class="t" id="ringmsg">Bora começar o dia</div><div class="s" id="ringsub">0 de 0 tarefas</div><div id="anchorline"></div></div>
+  <div class="card hero">
+    <span class="spark" style="left:8px;top:8px">✦</span><span class="spark" style="left:110px;top:16px;animation-delay:.8s">✧</span><span class="spark" style="left:30px;bottom:10px;animation-delay:1.6s">✦</span>
+    <div class="char" id="char"></div>
+    <div>
+      <div class="bubble"><span class="who">Lumi, sua companheira</span><span id="ringmsg">Bora começar o dia!</span></div>
+      <div class="prog">
+        <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="33" fill="none" stroke="var(--line)" stroke-width="9"/><circle id="ringc" cx="40" cy="40" r="33" fill="none" stroke="var(--green)" stroke-width="9" stroke-linecap="round" stroke-dasharray="207" stroke-dashoffset="207" transform="rotate(-90 40 40)" style="transition:stroke-dashoffset .4s"/><text id="ringt" x="40" y="45" text-anchor="middle" font-size="17" font-weight="900" fill="var(--ink)">0%</text></svg>
+        <div class="s"><div id="ringsub">0 de 0 tarefas</div><div id="anchorline"></div></div>
+      </div>
+    </div>
   </div>
   <div id="tasklist"></div>
   <p style="text-align:center;margin:18px 0 0"><button class="btn ghost" id="addbtn">＋ Adicionar tarefa ou hábito</button></p>
@@ -108,7 +136,7 @@ main{max-width:720px;margin:0 auto;padding:6px 16px calc(96px + env(safe-area-in
 <section id="v-semana" class="view">
   <div class="daybar"><div><h2>Esta semana</h2><div class="sub" id="weeksub"></div></div></div>
   <div class="card"><div class="weekdays" id="weekdays"></div><div id="weekstats" style="font-size:13px;color:var(--mut);font-weight:800;text-align:center"></div></div>
-  <h3 style="margin:18px 0 6px;font-size:16px">Metas da semana</h3>
+  <h3 style="margin:18px 0 6px;font-size:16px">🎯 Missões da semana</h3>
   <p style="margin:0 0 8px;color:var(--mut);font-size:13px;font-weight:700">Contam as tarefas com meta semanal. Edite uma tarefa para definir a meta.</p>
   <div class="card" id="goals"></div>
 </section>
@@ -145,7 +173,7 @@ main{max-width:720px;margin:0 auto;padding:6px 16px calc(96px + env(safe-area-in
 .badge.on{border-color:var(--gold)}
 </style>
 <section id="v-conq" class="view">
-  <div class="daybar"><div><h2>Conquistas</h2><div class="sub" id="badgesub"></div></div></div>
+  <div class="daybar"><div><h2>Troféus</h2><div class="sub" id="badgesub"></div></div></div>
   <div class="badges" id="badges"></div>
   <h3 style="margin:22px 0 8px;font-size:16px">Ajustes</h3>
   <div class="card" style="display:grid;gap:10px;font-weight:800;font-size:14px">
@@ -173,9 +201,9 @@ nav button.on{color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var
 </style>
 <nav>
   <button data-v="hoje" class="on"><span class="i">✅</span>Hoje</button>
-  <button data-v="semana"><span class="i">🎯</span>Semana</button>
+  <button data-v="semana"><span class="i">🎯</span>Missões</button>
   <button data-v="cal"><span class="i">📅</span>Corrente</button>
-  <button data-v="conq"><span class="i">🏆</span>Conquistas</button>
+  <button data-v="conq"><span class="i">🏆</span>Troféus</button>
 </nav>
 
 <style>
@@ -208,6 +236,7 @@ nav button.on{color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var
     <div class="acts"><button type="button" class="btn red" id="f-del" style="display:none">Excluir</button><button type="button" class="btn ghost" id="f-cancel">Cancelar</button><button type="submit" class="btn">Salvar</button></div>
   </form>
 </div>
+<div id="lvlup"><div class="box"><div class="char" id="lvlchar"></div><h2 id="lvltitle">Nível 2!</h2><p id="lvltext">Você evoluiu.</p><button class="btn violet" id="lvlok">Continuar ✨</button></div></div>
 <div class="toast" id="toast"></div>
 
 <script src="config.js"></script>
@@ -241,7 +270,52 @@ const DEFAULT_TASKS=[
  {id:'deus2',  name:'Tempo com Deus · 10 min',               note:'Exame do dia, oração de entrega, uma linha no caderno', group:'Noite', xp:15, days:WEEK, anchor:true, min:true},
  {id:'dormir', name:'Dormir no horário',                     note:'Luz apagada', group:'Noite', xp:15, days:WEEK, anchor:true, min:true},
 ];
-const LEVELS=['Começando','Acordando','Firme','Constante','Disciplinada','Resiliente','Inabalável','Lenda da Rotina'];
+const LEVELS=['Novata','Aprendiz','Firme','Constante','Disciplinada','Resiliente','Inabalável','Lenda da Rotina'];
+
+// ---------- Lumi: personagem original em estilo anime (SVG) ----------
+function heroSVG(mood){
+  // mood: sleepy | calm | happy | hype | proud
+  const eyeOpen=(x)=>`<ellipse cx="${x}" cy="66" rx="7.5" ry="9.5" fill="#fff"/><ellipse cx="${x}" cy="67" rx="5.6" ry="8" fill="#6b3fd9"/><ellipse cx="${x}" cy="69" rx="4.2" ry="5.5" fill="#3b1f8f"/><circle cx="${x-2}" cy="63.5" r="2.4" fill="#fff"/><circle cx="${x+2.2}" cy="71" r="1.1" fill="#fff"/><path d="M${x-8} 59 q8 -6 16 0" stroke="#3a2452" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  const eyeHappy=(x)=>`<path d="M${x-7} 68 q7 -9 14 0" stroke="#3a2452" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  const eyeSleepy=(x)=>`<path d="M${x-7} 67 q7 3 14 0" stroke="#3a2452" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M${x-8} 60 q8 -3 16 0" stroke="#3a2452" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  const eyeStar=(x)=>`<ellipse cx="${x}" cy="66" rx="7.5" ry="9.5" fill="#fff"/><ellipse cx="${x}" cy="67" rx="5.6" ry="8" fill="#ff7ab6"/><path d="M${x} 61 l1.6 4 4.2 .3 -3.3 2.7 1.1 4.1 -3.6 -2.3 -3.6 2.3 1.1 -4.1 -3.3 -2.7 4.2 -.3z" fill="#fff"/><path d="M${x-8} 58 q8 -6 16 0" stroke="#3a2452" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  const eyes={sleepy:eyeSleepy(45)+eyeSleepy(75),calm:eyeOpen(45)+eyeOpen(75),happy:eyeHappy(45)+eyeHappy(75),hype:eyeStar(45)+eyeStar(75),proud:eyeOpen(45)+eyeHappy(75)};
+  const mouth={sleepy:'<ellipse cx="60" cy="84" rx="3" ry="4" fill="#5a2a4a"/>',calm:'<path d="M55 83 q5 3 10 0" stroke="#5a2a4a" stroke-width="2" fill="none" stroke-linecap="round"/>',happy:'<path d="M53 82 q7 8 14 0" stroke="#5a2a4a" stroke-width="2.2" fill="none" stroke-linecap="round"/>',hype:'<path d="M52 81 q8 12 16 0z" fill="#5a2a4a"/><path d="M55 86 q5 4 10 0z" fill="#ff8fb0"/>',proud:'<path d="M54 82 q6 5 12 1" stroke="#5a2a4a" stroke-width="2.2" fill="none" stroke-linecap="round"/>'};
+  const star=(x,y,r,c)=>`<path d="M${x} ${y-r} l${r*.3} ${r*.75} ${r*.8} .06 -${r*.63} ${r*.5} ${r*.22} ${r*.78} -${r*.69} -${r*.44} -${r*.69} ${r*.44} ${r*.22} -${r*.78} -${r*.63} -${r*.5} ${r*.8} -.06z" fill="${c}"/>`;
+  const zz=(x,y,sz)=>`<path d="M${x} ${y} h${sz} l-${sz} ${sz*.8} h${sz}" stroke="#9b5cff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const extra={sleepy:zz(86,34,7)+zz(96,24,5),calm:'',happy:star(92,38,5,'#ff7ab6')+star(102,30,3.5,'#ff7ab6'),hype:star(92,34,7,'#ffc83d')+star(24,44,5,'#ffc83d')+star(104,52,4,'#ffc83d'),proud:star(94,36,6,'#ffc83d')};
+  const blush=mood==='sleepy'?'':'<ellipse cx="42" cy="78" rx="5" ry="2.6" fill="#ff9ec4" opacity=".55"/><ellipse cx="78" cy="78" rx="5" ry="2.6" fill="#ff9ec4" opacity=".55"/>';
+  const armUp=mood==='hype'||mood==='proud';
+  return `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-label="Lumi">
+  <defs><linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b78cff"/><stop offset="1" stop-color="#7d4de0"/></linearGradient><linearGradient id="hood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ccb"/><stop offset="1" stop-color="#ff6fa8"/></linearGradient></defs>
+  <!-- cabelo atrás / rabos -->
+  <path d="M28 70 q-14 20 -6 56 l14 -4 q-6 -24 2 -44z" fill="url(#hair)"/><path d="M92 70 q14 20 6 56 l-14 -4 q6 -24 -2 -44z" fill="url(#hair)"/>
+  <!-- corpo / moletom -->
+  <path d="M26 138 q0 -30 16 -38 l18 -6 18 6 q16 8 16 38z" fill="url(#hood)"/>
+  <path d="M44 100 q16 14 32 0 l-4 10 q-12 8 -24 0z" fill="#ffd6e8"/>
+  ${armUp?'<path d="M96 110 q14 -10 10 -34" stroke="#ffb0cf" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="106" cy="74" r="7" fill="#ffe3ea"/>':'<path d="M94 118 q12 4 14 14" stroke="#ffb0cf" stroke-width="11" fill="none" stroke-linecap="round"/>'}
+  <path d="M26 118 q-12 4 -14 14" stroke="#ffb0cf" stroke-width="11" fill="none" stroke-linecap="round"/>
+  <!-- pescoço e rosto -->
+  <rect x="53" y="92" width="14" height="12" rx="5" fill="#ffe3ea"/>
+  <path d="M36 62 q0 -30 24 -30 q24 0 24 30 v14 q0 22 -24 22 q-24 0 -24 -22z" fill="#ffe9ef"/>
+  <!-- franja -->
+  <path d="M34 66 q-4 -40 26 -40 q30 0 26 40 l-6 -2 q-2 -16 -8 -20 q-4 14 -14 14 q-10 0 -14 -14 q-6 4 -8 20z" fill="url(#hair)"/>
+  <path d="M22 70 q2 -28 18 -40 q-6 16 -4 42z" fill="url(#hair)"/><path d="M98 70 q-2 -28 -18 -40 q6 16 4 42z" fill="url(#hair)"/>
+  <!-- tiara estrela -->
+  <path d="M36 38 q24 -12 48 0" stroke="#ffc83d" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M60 24 l2.4 6 6.4 .5 -5 4.2 1.7 6.3 -5.5 -3.5 -5.5 3.5 1.7 -6.3 -5 -4.2 6.4 -.5z" fill="#ffc83d"/>
+  ${blush}${eyes[mood]||eyes.calm}${mouth[mood]||mouth.calm}${extra[mood]||''}
+  </svg>`;
+}
+const LINES={
+  sleepy:['Bom dia… vamos começar devagar?','Primeiro passo: levantar. Eu fico aqui.','Um banho e o dia muda de cara.'],
+  calm:['Boa! Uma tarefa de cada vez.','Você já começou, isso é o mais difícil.','Continua, eu tô contigo.'],
+  happy:['Metade do caminho! Orgulho de você.','Olha esse progresso!','Tá indo muito bem, sério.'],
+  hype:['DIA COM X GARANTIDO! 🔥','Ofensiva protegida! Você é incrível.','As âncoras caíram. Lenda!'],
+  proud:['Dia completo. Descansa, você mereceu.','100%! Amanhã a gente repete.','Perfeito. Agora, banho e cama.'],
+  minimal:['Dia mínimo é a rotina funcionando. Sem culpa.','Cinco itens e o dia foi um sucesso.','Hoje é cuidar, não produzir.']
+};
+const pick=(a,seed)=>a[seed%a.length];
 const BADGES=[
  {id:'d1',  e:'🌱', n:'Primeiro X',       d:'Um dia completo',           t:s=>s.days>=1},
  {id:'s3',  e:'🔥', n:'3 dias seguidos',  d:'Ofensiva de 3',             t:s=>s.best>=3},
@@ -258,7 +332,7 @@ const BADGES=[
 ];
 
 // ---------- Estado ----------
-let S={v:1,tasks:structuredClone(DEFAULT_TASKS),log:{},settings:{wake:'07:30',wakew:'08:30',sleep:'23:00'},badges:{}};
+let S={v:2,tasks:structuredClone(DEFAULT_TASKS),log:{},settings:{wake:'07:30',wakew:'08:30',sleep:'23:00'},badges:{}};
 let db=null,userId=null,calCursor=null,editingId=null,saveTimer=null;
 const $=i=>document.getElementById(i);
 const pad=n=>String(n).padStart(2,'0');
@@ -305,7 +379,11 @@ function render(){
   $('ringc').style.strokeDashoffset=207-207*pct/100;$('ringt').textContent=pct+'%';
   $('ringsub').textContent=`${done} de ${ts.length} tarefas · +${ts.filter(t=>log.done.includes(t.id)).reduce((a,t)=>a+t.xp,0)} XP hoje`;
   const ds=dayStatus(k);
-  $('ringmsg').textContent=ds.x?'Dia com X garantido! 🔥':log.min?'Dia mínimo: cumpra os itens marcados':pct===0?'Bora começar o dia':pct<50?'Boa, continua':pct<100?'Quase lá':'Dia completo! 🎉';
+  const seed=parseInt(k.replace(/-/g,''),10)+done;
+  const mood=pct===100?'proud':ds.x?'hype':pct>=50?'happy':pct>0?'calm':'sleepy';
+  $('ringmsg').textContent=log.min&&!ds.x?pick(LINES.minimal,seed):pick(LINES[mood],seed);
+  if($('char').dataset.mood!==mood){$('char').innerHTML=heroSVG(mood);$('char').dataset.mood=mood}
+  checkLevelUp(L.lv);
   const req=ts.filter(t=>log.min?t.min:t.anchor),reqDone=req.filter(t=>log.done.includes(t.id)).length;
   $('anchorline').textContent=(log.min?'Dia mínimo: ':'Âncoras: ')+reqDone+'/'+req.length+(ds.x?' ✓':'');
   // lista
@@ -364,8 +442,8 @@ function renderBadges(st,L){
 // ---------- Ações ----------
 function toggleTask(id,el){
   const log=dayLog(today());const i=log.done.indexOf(id);
-  if(i<0){log.done.push(id);const t=S.tasks.find(t=>t.id===id);el.classList.add('pop');toast('+'+t.xp+' XP');
-    const s=dayStatus(today());if(s.x&&!log._xToast){log._xToast=1;setTimeout(()=>toast('🔥 Dia com X garantido! +30 XP'),700)}}
+  if(i<0){log.done.push(id);const t=S.tasks.find(t=>t.id===id);el.classList.add('pop');xpFly(el,'+'+t.xp+' XP');
+    const s=dayStatus(today());if(s.x&&!log._xToast){log._xToast=1;setTimeout(()=>{toast('🔥 Dia com X garantido! +30 XP');confetti()},500)}}
   else log.done.splice(i,1);
   save();render();
 }
@@ -376,6 +454,15 @@ $('calprev').onclick=()=>{calCursor.setMonth(calCursor.getMonth()-1);renderCal()
 $('calnext').onclick=()=>{calCursor.setMonth(calCursor.getMonth()+1);renderCal()};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));window.scrollTo(0,0)});
 let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)}
+function xpFly(el,txt){const r=el.getBoundingClientRect();const f=document.createElement('div');f.className='xpfly';f.textContent=txt;f.style.left=(r.right-90)+'px';f.style.top=(r.top+8)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1100)}
+function confetti(n=70){const cs=['#9b5cff','#ff7ab6','#ffc83d','#3ddc84','#4f8cff'];for(let i=0;i<n;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=cs[i%cs.length];c.style.animationDelay=(Math.random()*.6)+'s';c.style.transform='rotate('+Math.random()*360+'deg)';document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}}
+let lastLv=null;
+function checkLevelUp(lv){
+  if(lastLv===null){lastLv=lv;return}
+  if(lv>lastLv){lastLv=lv;$('lvlchar').innerHTML=heroSVG('hype');$('lvltitle').textContent='Nível '+lv+'!';$('lvltext').textContent='Você agora é '+LEVELS[Math.min(lv-1,LEVELS.length-1)]+'. Lumi tá pulando de alegria.';$('lvlup').classList.add('on');confetti(120)}
+  else lastLv=lv;
+}
+$('lvlok').onclick=()=>$('lvlup').classList.remove('on');
 
 // ---------- Modal ----------
 const DN=['S','T','Q','Q','S','S','D'];
@@ -447,7 +534,9 @@ async function saveDb(){
   try{await db.doc('data/users/'+userId+'/state').set(clean());$('savestate').textContent='Salvo na sua conta · '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
   catch(e){$('savestate').textContent='Salvo só neste aparelho (sem acesso à conta)'}
 }
-function adopt(data){if(data&&data.tasks&&data.log){S=data;S.settings=S.settings||{wake:'07:30',wakew:'08:30',sleep:'23:00'};S.badges=S.badges||{};S.tasks.forEach(t=>{t.days=t.days||WEEK});return true}return false}
+function adopt(data){if(data&&data.tasks&&data.log){S=data;S.settings=S.settings||{wake:'07:30',wakew:'08:30',sleep:'23:00'};S.badges=S.badges||{};S.tasks.forEach(t=>{t.days=t.days||WEEK});
+  if(!(S.v>=2)){for(const d of DEFAULT_TASKS){const t=S.tasks.find(t=>t.id===d.id);if(t){t.name=d.name;t.note=d.note}}S.v=2}
+  return true}return false}
 function start(hot){
   let loaded=false;
   if(hot&&hot.tasks)loaded=adopt(hot);
